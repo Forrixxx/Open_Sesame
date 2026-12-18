@@ -12,4 +12,4 @@ MODDERS:
 
 Feel free to include Open Sesame mini mod in your projects, as long as I am given credit for it. You must include all files in your mod.
 
-You don't need to ask for my permission to embed Omni Key into your projects! Happy modding!
+You don't need to ask for my permission to embed Open Sesame into your projects! Happy modding!

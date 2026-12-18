@@ -4,7 +4,7 @@ While running through the Doom in Rural Only mappack (https://www.doomworld.com/
 
 Then I remembered that Serious Sam always had that legendary "please open" cheat command that unlocks literally anything, and I thought — why not make a custom version of that? An hour of messing around with ZScript, and bam! Now you can bind a key to force-open any door whenever you need, without actually enabling cheats. This mod is the ultimate band-aid fix for those moments when one mod completely breaks the key/door logic of another.
 
-Here is a mod showcase video on my YouTube channel: www.youtube.com/embed/zYBqwVVWKgE
+Here is a mod showcase video on my YouTube channel: https://www.youtube.com/watch?v=zYBqwVVWKgE
 
 The mini mod was tested on UZDoom 5.0.1, but it should also be supported on GZDoom 4.10+. Please note that it uses ZScript.
 

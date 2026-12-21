@@ -1,8 +1,0 @@
-// ==========================================
-// MADE BY FORRIXXX
-// ==========================================
-
-GameInfo
-{
-    AddEventHandlers = "RemoteDoorOpener"
-}

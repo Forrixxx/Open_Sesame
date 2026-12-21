@@ -1,0 +1,55 @@
+version "4.10"
+
+class RemoteDoorOpener : EventHandler
+{
+	const MAX_DISTANCE = 4096.0;
+	const INTERACT_FLAGS = SPAC_Use | SPAC_UseThrough | SPAC_Push;
+
+	override void NetworkProcess(ConsoleEvent e)
+	{
+		if (e.Name != "open_door_front") return;
+
+		PlayerInfo plr = players[e.Player];
+		if (!plr || !plr.mo) return;
+
+		FLineTraceData hit;
+		plr.mo.LineTrace(plr.mo.angle, MAX_DISTANCE, plr.mo.pitch, TRF_THRUACTORS, plr.mo.height * 0.5, data: hit);
+
+		if (hit.HitType != TRACE_HitWall || !hit.HitLine) return;
+
+		Line ln = hit.HitLine;
+		if (ln.special == 0 || !(ln.activation & INTERACT_FLAGS)) return;
+
+		UnlockLine(ln);
+
+		int actType = (ln.activation & (SPAC_Use | SPAC_UseThrough)) ? SPAC_Use : SPAC_Push;
+		ln.Activate(plr.mo, hit.LineSide, actType);
+	}
+
+	private void UnlockLine(Line ln)
+	{
+		ln.locknumber = 0;
+
+		switch (ln.special)
+		{
+			case 13: // Door_LockedRaise -> Door_Raise
+				ln.special = 12;
+				ln.args[3] = 0;
+				break;
+
+			case 14: // Door_Animated
+				ln.args[3] = 0;
+				break;
+
+			case 83: // ACS_LockedExecute -> ACS_Execute
+			case 85: // ACS_LockedExecuteDoor -> ACS_Execute
+				ln.special = 80;
+				ln.args[4] = 0;
+				break;
+
+			case 202: // Generic_Door (tag, speed, kind, delay, lock -> args[4])
+				ln.args[4] = 0;
+				break;
+		}
+	}
+}

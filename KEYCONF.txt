@@ -1,9 +1,0 @@
-// ==========================================
-// MADE BY FORRIXXX
-// ==========================================
-
-addkeysection "Open sesame" MyModSection
-addmenukey "Open door" open_door_front
-defaultbind open_door_front "netevent open_door_front"
-
-alias open_door_front "netevent open_door_front"
